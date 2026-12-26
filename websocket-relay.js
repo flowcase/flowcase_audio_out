@@ -81,6 +81,7 @@ var streamServer = http.createServer( function(request, response) {
 			request.socket.remotePort + ' - wrong secret.'
 		);
 		response.end();
+		return;
 	}
 
 	response.connection.setTimeout(0);
@@ -110,7 +111,8 @@ var streamServer = http.createServer( function(request, response) {
 })
 // Keep the socket open for streaming
 streamServer.headersTimeout = 0;
-streamServer.listen(STREAM_PORT);
+streamServer.requestTimeout = 0;
+streamServer.listen(STREAM_PORT, '127.0.0.1');
 
 console.log('Listening for incomming MPEG-TS Stream on http://127.0.0.1:'+STREAM_PORT+'/<secret>');
 console.log('Awaiting WebSocket connections on ws://127.0.0.1:'+WEBSOCKET_PORT+'/');

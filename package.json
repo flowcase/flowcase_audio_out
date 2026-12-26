@@ -1,6 +1,6 @@
 {
   "name": "flowcase_audio_out",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "bin": "websocket-relay.js",
   "pkg": {
     "outputPath": "dist",
